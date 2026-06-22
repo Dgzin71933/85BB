@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>85BB - Plataforma de Jogos</title>
+    <style>
+        /* --- ESTILO CENTRALIZADO ESTILO MOBILE NO PC --- */
+        html, body {
+            width: 100%;
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            background-color: #1b5336; /* Fundo verde escuro nas laterais do PC */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, Helvetica, sans-serif;
+            overflow: hidden;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 450px; /* Largura padrão de smartphone */
+            height: 100vh;
+            background: linear-gradient(to bottom, #06341d 0%, #031c10 100%);
+            box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.8);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .content {
+            padding: 20px;
+            box-sizing: border-box;
+            color: #fff;
+            text-align: center;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .escondido { display: none !important; }
+
+        /* --- TOPO DA PLATAFORMA --- */
+        .header-app {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            background-color: #031c10;
+            border-bottom: 2px solid #ffd700;
+        }
+        .logo-marca {
+            font-size: 26px;
+            font-weight: 900;
+            color: #ffffff;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+        .logo-marca span { color: #ffd700; }
+
+        /* --- BOTÕES NO ESTILO PREMIUM --- */
+        .btn-principal {
+            width: 100%;
+            background: linear-gradient(to bottom, #fff677, #ffd700);
+            color: #000;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
+            box-shadow: 0px 4px 10px rgba(0,0,0,0.3);
+        }
+        .btn-secundario {
+            width: 100%;
+            background: transparent;
+            color: #ffd700;
+            padding: 12px;
+            border: 1px solid #ffd700;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        /* --- CAIXAS DE ENTRADA (INPUTS) --- */
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+        .input-group label {
+            font-size: 12px;
+            color: #ffd700;
+            display: block;
+            margin-bottom: 5px;
+            margin-left: 5px;
+        }
+        input {
+            width: 100%;
+            padding: 14px;
+            box-sizing: border-box;
+            background-color: #042514;
+            border: 1px solid #115331;
+            border-radius: 10px;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        /* --- LOBBY DE JOGOS --- */
+        .saldo-container {
+            background-color: #042514;
+            border: 1px dashed #ffd700;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 20px;
+        }
+        .saldo-val {
+            font-size: 24px;
+            color: #ffd700;
+            font-weight: bold;
+        }
+
+        .card-game {
+            background: linear-gradient(135deg, #115331 0%, #042514 100%);
+            border: 1px solid #ffd700;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .card-game:hover { transform: scale(1.02); }
+        .card-game h4 { margin: 0; font-size: 18px; color: #ffd700; }
+        .card-game p { margin: 5px 0 0 0; font-size: 12px; color: #fff; }
+
+        /* TELA DO JOGO (IFRAME) */
+        .iframe-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            background-color: #000;
+        }
+        .iframe-container iframe {
+            width: 100%;
+            flex: 1;
+            border: none;
+        }
+        .btn-fechar-jogo {
+            background-color: #031c10;
+            color: #ffd700;
+            border: none;
+            padding: 12px;
+            font-weight: bold;
+            cursor: pointer;
+            text-align: left;
+            border-bottom: 2px solid #ffd700;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div class="header-app" id="appHeader">
+            <div class="logo-marca">85<span>BB</span></div>
+            <div id="statusUsuario" style="color: #ffd700; font-size: 12px; font-weight: bold;"></div>
+        </div>
+
+        <div id="telaLogin" class="content">
+            <h2 style="color: #ffd700; margin-top: 30px;">Acessar Plataforma</h2>
+            <p style="color: #a0a0a0; font-size: 14px; margin-bottom: 35px;">Entre para gerenciar seu saldo</p>
+            
+            <div class="input-group">
+                <label>Número de Celular</label>
+                <input type="text" id="loginTelefone" placeholder="(00) 00000-0000">
+            </div>
+            <div class="input-group">
+                <label>Senha</label>
+                <input type="password" id="loginSenha" placeholder="Digite sua senha">
+            </div>
+
+            <button class="btn-principal" onclick="fazerLoginSimulado()">Entrar no Lobby</button>
+        </div>
+
+        <div id="telaLobby" class="content escondido">
+            <div class="saldo-container">
+                <div style="font-size: 11px; color: #a0a0a0; letter-spacing: 1px;">SALDO DISPONÍVEL</div>
+                <div class="saldo-val">R$ <span id="lobbySaldo">50.00</span></div>
+            </div>
+
+            <h3 style="text-align: left; color: #ffd700; margin: 25px 0 15px 0;">🎰 Slots Recomendados</h3>
+            
+            <div class="card-game" onclick="abrirJogoDemo()">
+                <div style="text-align: left;">
+                    <h4>🐯 Fortune Tiger</h4>
+                    <p>Modo demonstração integrado</p>
+                </div>
+                <span style="color: #ffd700; font-weight: bold; font-size: 18px;">➔</span>
+            </div>
+        </div>
+
+        <div id="telaJogoIframe" class="iframe-container escondido">
+            <button class="btn-fechar-jogo" onclick="fecharJogoDemo()">✕ VOLTAR PARA O LOBBY</button>
+            <iframe id="gameIframe" src=""></iframe>
+        </div>
+
+    </div>
+
+    <script>
+        let usuarioLogado = "";
+        let saldoAtual = 100.00; // Saldo inicial fictício para testes
+
+        function fazerLoginSimulado() {
+            const tel = document.getElementById('loginTelefone').value.trim();
+            const pass = document.getElementById('loginSenha').value.trim();
+
+            if (!tel || !pass) {
+                alert("Preencha todos os campos para entrar!");
+                return;
+            }
+
+            usuarioLogado = tel;
+            
+            document.getElementById('statusUsuario').innerText = `ID: ${usuarioLogado}`;
+            document.getElementById('lobbySaldo').innerText = saldoAtual.toFixed(2);
+
+            document.getElementById('telaLogin').classList.add('escondido');
+            document.getElementById('telaLobby').classList.remove('escondido');
+        }
+
+        function abrirJogoDemo() {
+            document.getElementById('telaLobby').classList.add('escondido');
+            document.getElementById('appHeader').classList.add('escondido');
+            document.getElementById('telaJogoIframe').classList.remove('escondido');
+            
+            // Link demo oficial estável do Fortune Tiger
+            document.getElementById('gameIframe').src = "https://demofortunetiger.com/#demo";
+        }
+
+        function fecharJogoDemo() {
+            document.getElementById('telaJogoIframe').classList.add('escondido');
+            document.getElementById('gameIframe').src = ""; 
+            document.getElementById('appHeader').classList.remove('escondido');
+            document.getElementById('telaLobby').classList.remove('escondido');
+        }
+    </script>
+</body>
+</html>
