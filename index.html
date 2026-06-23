@@ -1,47 +1,33 @@
-<!DOCTYPE html>
-<html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>85BB - Plataforma de Jogos</title>
-    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <style>
-        body {
-            background-color: #0b0f12;
-            color: #ffffff;
-            font-family: 'Inter', sans-serif;
-        }
-        .app-container {
-            max-width: 450px;
-            min-height: 100vh;
-            background: linear-gradient(180deg, #0f171e 0%, #0b0f12 100%);
-            box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
-        }
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
-    </style>
-</head>
-<body class="flex justify-center items-center min-h-screen bg-[#070a0c]">
+<div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex justify-center items-center p-4">
+            <div class="bg-[#141d26] border border-yellow-500/20 w-full max-w-sm rounded-2xl p-6 shadow-2xl">
+                <div class="flex justify-between items-center mb-4">
+                    <h4 class="text-lg font-bold text-white">Criar Conta na 85BB</h4>
+                    <button type="button" onclick="closeLoginModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+                </div>
+                <div class="space-y-3">
+                    
+                    <div>
+                        <label class="text-xs text-gray-400 block mb-1">Número de Telefone Móvel</label>
+                        <div class="flex gap-2">
+                            <select id="ddi" class="bg-black/40 border border-gray-700 rounded-xl p-2.5 text-sm text-white focus:outline-none focus:border-yellow-500 cursor-pointer">
+                                <option value="+55">🇧🇷 +55</option>
+                                <option value="+351">🇵🇹 +351</option>
+                                <option value="+244">🇦🇴 +244</option>
+                                <option value="+258">🇲🇿 +258</option>
+                                <option value="+1">🇺🇸 +1</option>
+                            </select>
+                            <input type="text" id="phone" placeholder="(99) 99999-9999" oninput="aplicarMascaraTelefone(this)" class="flex-1 bg-black/40 border border-gray-700 rounded-xl p-2.5 text-sm text-white focus:outline-none focus:border-yellow-500">
+                        </div>
+                    </div>
 
-    <div class="app-container w-full flex flex-col justify-between relative overflow-hidden pb-20">
-        
-        <header class="flex justify-between items-center p-4 bg-[#141d26] border-b border-yellow-600/20 sticky top-0 z-50">
-            <div class="flex items-center gap-2">
-                <span class="text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-amber-600">85BB</span>
-            </div>
-            <div id="user-area" class="flex items-center gap-3">
-                <button onclick="openLoginModal()" class="bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 text-black font-bold px-4 py-1.5 rounded-full text-sm transition shadow-lg shadow-yellow-600/20">
-                    Entrar
-                </button>
-            </div>
-        </header>
+                    <div>
+                        <label class="text-xs text-gray-400 block mb-1">Crie uma Senha (mín. 8 dígitos)</label>
+                        <input type="password" id="password" placeholder="No mínimo 8 caracteres" class="w-full bg-black/40 border border-gray-700 rounded-xl p-2.5 text-sm text-white focus:outline-none focus:border-yellow-500">
+                    </div>
 
-        <main class="flex-1 p-4 no-scrollbar overflow-y-auto">
-            
-            <div
+                    <button type="button" onclick="simulateLogin()" class="w-full bg-gradient-to-r from-yellow-500 to-amber-600 text-black font-bold p-3 rounded-xl text-sm mt-2 transition hover:opacity-90">
+                        Confirmar Registo
+                    </button>
+                </div>
+            </div>
+        </div>
