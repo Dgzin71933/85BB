@@ -4,12 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>85BB - Plataforma de Jogos</title>
-    <!-- Tailwind CSS para estilização rápida -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
-    <!-- FontAwesome para os ícones -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        /* Força o visual de aplicativo móvel centralizado em telas grandes */
         body {
             background-color: #0b0f12;
             color: #ffffff;
@@ -21,7 +18,6 @@
             background: linear-gradient(180deg, #0f171e 0%, #0b0f12 100%);
             box-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
         }
-        /* Esconde a barra de rolagem mantendo a funcionalidade */
         .no-scrollbar::-webkit-scrollbar {
             display: none;
         }
@@ -33,16 +29,12 @@
 </head>
 <body class="flex justify-center items-center min-h-screen bg-[#070a0c]">
 
-    <!-- Container Principal (Estilo Mobile) -->
     <div class="app-container w-full flex flex-col justify-between relative overflow-hidden pb-20">
         
-        <!-- HEADER / TOPO -->
         <header class="flex justify-between items-center p-4 bg-[#141d26] border-b border-yellow-600/20 sticky top-0 z-50">
             <div class="flex items-center gap-2">
                 <span class="text-2xl font-black tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-yellow-400 to-amber-600">85BB</span>
             </div>
-            
-            <!-- Painel de Usuário / Login Dinâmico -->
             <div id="user-area" class="flex items-center gap-3">
                 <button onclick="openLoginModal()" class="bg-gradient-to-r from-yellow-500 to-amber-600 hover:from-yellow-400 hover:to-amber-500 text-black font-bold px-4 py-1.5 rounded-full text-sm transition shadow-lg shadow-yellow-600/20">
                     Entrar
@@ -50,161 +42,6 @@
             </div>
         </header>
 
-        <!-- CONTEÚDO PRINCIPAL -->
         <main class="flex-1 p-4 no-scrollbar overflow-y-auto">
             
-            <!-- Banner Rotativo Simulado -->
-            <div class="w-full h-36 rounded-2xl bg-gradient-to-r from-amber-500/20 to-yellow-600/40 border border-yellow-500/30 p-4 flex flex-col justify-center mb-6 relative overflow-hidden">
-                <div class="z-10">
-                    <span class="bg-yellow-500 text-black text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide">Bônus de Boas-Vindas</span>
-                    <h2 class="text-xl font-black text-white mt-1">GANHE ATÉ 100%</h2>
-                    <p class="text-xs text-gray-300">No seu primeiro depósito na 85BB</p>
-                </div>
-                <i class="fa-solid fa-coins text-7xl text-yellow-500/10 absolute -right-4 -bottom-2 transform -rotate-12"></i>
-            </div>
-
-            <!-- SEÇÃO DE JOGOS -->
-            <h3 class="text-sm font-bold text-gray-400 uppercase tracking-wider mb-3 flex items-center gap-2">
-                <i class="fa-solid fa-fire text-amber-500"></i> Mais Populares
-            </h3>
-            
-            <!-- Grid de Jogos -->
-            <div class="grid grid-cols-2 gap-3 mb-8">
-                <!-- Card Fortune Tiger -->
-                <div onclick="launchGame('Fortune Tiger')" class="cursor-pointer group relative rounded-xl overflow-hidden border border-gray-800 hover:border-yellow-500/50 transition bg-[#141d26]">
-                    <div class="w-full h-32 bg-gradient-to-b from-red-600 to-orange-600 flex flex-col justify-center items-center relative">
-                        <!-- Ícone simbólico do Tigre -->
-                        <span class="text-4xl">🐯</span>
-                        <div class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex justify-center items-center transition">
-                            <i class="fa-solid fa-play text-white text-2xl bg-yellow-500 p-3 rounded-full text-black"></i>
-                        </div>
-                    </div>
-                    <div class="p-2 text-center">
-                        <span class="text-xs font-bold block text-white">Fortune Tiger</span>
-                        <span class="text-[10px] text-emerald-400 font-semibold"><i class="fa-solid fa-bolt"></i> Soltando a Carta</span>
-                    </div>
-                </div>
-
-                <!-- Card Fortune Ox (Simulado) -->
-                <div onclick="alert('Este jogo está em manutenção para integração da API real.')" class="cursor-pointer group relative rounded-xl overflow-hidden border border-gray-800 bg-[#141d26] opacity-60">
-                    <div class="w-full h-32 bg-gradient-to-b from-blue-700 to-indigo-900 flex flex-col justify-center items-center">
-                        <span class="text-4xl">🐂</span>
-                    </div>
-                    <div class="p-2 text-center">
-                        <span class="text-xs font-bold block text-white">Fortune Ox</span>
-                        <span class="text-[10px] text-gray-400">Em breve</span>
-                    </div>
-                </div>
-            </div>
-
-        </main>
-
-        <!-- TELA DO JOGO (IFRAME) - Abre por cima quando clica no jogo -->
-        <div id="game-screen" class="hidden fixed inset-0 z-50 bg-black flex flex-col items-center justify-center">
-            <div class="w-full max-w-[450px] h-full flex flex-col bg-[#0b0f12]">
-                <!-- Barra superior do jogo -->
-                <div class="flex justify-between items-center p-3 bg-[#141d26] border-b border-gray-800">
-                    <button onclick="closeGame()" class="text-gray-400 hover:text-white px-3 py-1 bg-gray-800 rounded-lg text-xs">
-                        <i class="fa-solid fa-chevron-left"></i> Voltar
-                    </button>
-                    <span id="game-title" class="font-bold text-sm text-yellow-500">Jogo</span>
-                    <div class="text-xs bg-black/40 px-3 py-1 rounded-full text-emerald-400 font-mono">
-                        Saldo: R$ <span id="game-balance">100,00</span>
-                    </div>
-                </div>
-                <!-- Iframe do Jogo (Modo Demo Oficial da PG) -->
-                <div class="flex-1 w-full relative">
-                    <iframe id="game-iframe" src="" class="w-full h-full border-none"></iframe>
-                </div>
-            </div>
-        </div>
-
-        <!-- MODAL DE LOGIN SIMULADO -->
-        <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/80 flex justify-center items-center p-4">
-            <div class="bg-[#141d26] border border-yellow-500/20 w-full max-w-sm rounded-2xl p-6 shadow-2xl">
-                <div class="flex justify-between items-center mb-4">
-                    <h4 class="text-lg font-bold text-white">Entrar na 85BB</h4>
-                    <button onclick="closeLoginModal()" class="text-gray-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
-                </div>
-                <div class="space-y-3">
-                    <div>
-                        <label class="text-xs text-gray-400 block mb-1">Usuário / E-mail</label>
-                        <input type="text" id="username" value="player_85bb" class="w-full bg-black/40 border border-gray-700 rounded-xl p-2.5 text-sm text-white focus:outline-none focus:border-yellow-500">
-                    </div>
-                    <div>
-                        <label class="text-xs text-gray-400 block mb-1">Senha</label>
-                        <input type="password" value="123456" class="w-full bg-black/40 border border-gray-700 rounded-xl p-2.5 text-sm text-white focus:outline-none focus:border-yellow-500">
-                    </div>
-                    <button onclick="simulateLogin()" class="w-full bg-gradient-to-r from-yellow-500 to-amber-600 text-black font-bold p-3 rounded-xl text-sm mt-2">
-                        Entrar na Conta
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- MENU INFERIOR FIXO -->
-        <nav class="absolute bottom-0 inset-x-0 bg-[#141d26] border-t border-gray-800 flex justify-around items-center py-2.5 z-40">
-            <button class="flex flex-col items-center gap-1 text-yellow-500">
-                <i class="fa-solid fa-house text-lg"></i>
-                <span class="text-[10px] font-medium">Início</span>
-            </button>
-            <button onclick="alert('Histórico de transações indisponível no modo de teste.')" class="flex flex-col items-center gap-1 text-gray-400 hover:text-white">
-                <i class="fa-solid fa-wallet text-lg"></i>
-                <span class="text-[10px] font-medium">Carteira</span>
-            </button>
-            <button onclick="openLoginModal()" class="flex flex-col items-center gap-1 text-gray-400 hover:text-white">
-                <i class="fa-solid fa-user text-lg"></i>
-                <span class="text-[10px] font-medium">Perfil</span>
-            </button>
-        </nav>
-
-    </div>
-
-    <!-- LOGICA EM JAVASCRIPT -->
-    <script>
-        let isLoggedIn = false;
-        let balance = 100.00;
-
-        function openLoginModal() {
-            document.getElementById('login-modal').classList.remove('hidden');
-        }
-
-        function closeLoginModal() {
-            document.getElementById('login-modal').classList.add('hidden');
-        }
-
-        function simulateLogin() {
-            const user = document.getElementById('username').value || 'Jogador';
-            isLoggedIn = true;
-            
-            // Atualiza o topo com o saldo simulado
-            document.getElementById('user-area').innerHTML = `
-                <div class="flex flex-col items-end">
-                    <span class="text-[10px] text-gray-400">${user}</span>
-                    <span class="text-xs font-bold text-emerald-400">R$ ${balance.toFixed(2)}</span>
-                </div>
-                <div class="w-8 h-8 rounded-full bg-yellow-500/20 border border-yellow-500 flex justify-center items-center text-yellow-500 text-xs font-bold">
-                    ${user.substring(0,2).toUpperCase()}
-                </div>
-            `;
-            closeLoginModal();
-        }
-
-        function launchGame(gameName) {
-            document.getElementById('game-title').innerText = gameName;
-            document.getElementById('game-balance').innerText = balance.toFixed(2);
-            
-            // Link de demonstração oficial estável da PG Soft para testes de layout
-            const demoUrl = "https://demogamesfree.pragmaticplay.net/gs2c/openGame.do?lang=pt&cur=BRL&gameSymbol=vs20piggies";
-            
-            document.getElementById('game-iframe').src = demoUrl;
-            document.getElementById('game-screen').classList.remove('hidden');
-        }
-
-        function closeGame() {
-            document.getElementById('game-screen').classList.add('hidden');
-            document.getElementById('game-iframe').src = "";
-        }
-    </script>
-</body>
-</html>
+            <div
